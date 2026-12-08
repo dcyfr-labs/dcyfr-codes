@@ -99,7 +99,7 @@ export function BottomNav({ items }: BottomNavProps) {
               )}
               prefetch={item.prefetch ?? false}
               aria-current={getAriaCurrent(item.href, pathname, item.exactMatch)}
-              aria-label={item.description || item.label}
+              title={item.description}
             >
               {Icon && (
                 <Icon className={cn('h-4 w-4', isActive && 'stroke-[2.5]')} aria-hidden="true" />

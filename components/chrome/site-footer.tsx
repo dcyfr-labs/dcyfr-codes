@@ -12,7 +12,12 @@ export interface FooterLink {
 }
 
 export interface SiteFooterProps {
-  /** Brand name rendered after the copyright year */
+  /**
+   * Copyright holder rendered after the year, as `© <year> <brand>`. This is
+   * the legal entity, not the product brand: DCYFR sites pass "DCYFR Labs",
+   * never the bare brand "DCYFR". Required, with no default, so each site
+   * names its holder explicitly.
+   */
   brand: string;
   /** Footer links */
   links: FooterLink[];

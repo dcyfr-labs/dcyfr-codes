@@ -102,7 +102,7 @@ export function ThemeToggle({ onThemeChange }: ThemeToggleProps) {
       className="touch-target"
       onClick={handleToggle}
       disabled={isPending}
-   >
+    >
       {getThemeIcon()}
     </Button>
   );
