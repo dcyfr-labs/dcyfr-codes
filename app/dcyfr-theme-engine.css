@@ -48,19 +48,78 @@
   }
 
   /*
-   * Reduced motion collapses everything — transitions, animations, smooth
-   * scroll, and scroll-driven timelines. Identity is visual language, never
-   * a vestibular hazard.
+   * Reduced motion means gentler motion, not zero. Identity is visual
+   * language, never a vestibular hazard, but a state change still has to
+   * read as one.
+   *
+   *   Transitions keep colour, surface and opacity only, at the element's
+   *   own duration and easing: hover, focus, open/closed and .motion-ease
+   *   still fade. Transform, translate, scale, rotate and layout properties
+   *   land instantly, so nothing travels.
+   *   .motion-snap keeps opacity alone, so its timing (stepped on obsidian)
+   *   never lands on a colour channel.
+   *   Keyframe animations collapse to their end state, and scroll-driven
+   *   timelines detach: CSS cannot tell an opacity keyframe from a
+   *   travelling one. The exception is the enter/exit pair the registry's
+   *   overlays animate with (tw-animate-css; dialog, sheet, popover, menu,
+   *   tooltip): it drops its slide, zoom, spin and blur and fades instead,
+   *   so a sheet that only slid still reads as arriving and leaving.
+   *   Smooth scroll is off. Script-driven scrolling (scrollTo with
+   *   behavior: "smooth") is the consumer's to gate.
+   *
+   * The transition rules skip the .theme-swap frame, so the swap rule above
+   * still suppresses every transition across an identity, cut or scheme
+   * change.
    */
   @media (prefers-reduced-motion: reduce) {
+    [data-identity]:not(.theme-swap) *,
+    [data-identity]:not(.theme-swap) *::before,
+    [data-identity]:not(.theme-swap) *::after {
+      transition-property:
+        color, background-color, border-color, outline-color,
+        text-decoration-color, fill, stroke, box-shadow, opacity !important;
+    }
+
+    [data-identity]:not(.theme-swap) .motion-snap {
+      transition-property: opacity !important;
+    }
+
+    [data-identity],
+    [data-identity] *,
+    [data-identity] *::before,
+    [data-identity] *::after {
+      scroll-behavior: auto !important;
+    }
+
     [data-identity] *,
     [data-identity] *::before,
     [data-identity] *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       animation-timeline: none !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
+    }
+
+    /* Attribute match, so the state-variant classes shadcn writes
+       (data-[state=open]:animate-in) are caught as well as bare ones. */
+    [data-identity] [class*="animate-in"],
+    [data-identity] [class*="animate-out"] {
+      --tw-enter-opacity: 0 !important;
+      --tw-exit-opacity: 0 !important;
+      --tw-enter-translate-x: 0 !important;
+      --tw-enter-translate-y: 0 !important;
+      --tw-enter-scale: 1 !important;
+      --tw-enter-rotate: 0 !important;
+      --tw-enter-blur: 0 !important;
+      --tw-exit-translate-x: 0 !important;
+      --tw-exit-translate-y: 0 !important;
+      --tw-exit-scale: 1 !important;
+      --tw-exit-rotate: 0 !important;
+      --tw-exit-blur: 0 !important;
+      animation-duration: var(
+        --tw-animation-duration,
+        var(--tw-duration, 150ms)
+      ) !important;
+      animation-timeline: auto !important;
     }
   }
 }

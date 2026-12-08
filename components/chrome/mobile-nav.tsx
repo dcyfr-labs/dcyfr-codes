@@ -118,7 +118,7 @@ export function MobileNav({ sections, title = 'Navigation', onThemeChange }: Mob
                         isActive && 'bg-accent text-accent-foreground font-medium'
                       )}
                       aria-current={getAriaCurrent(item.href, pathname, item.exactMatch)}
-                      aria-label={item.description}
+                      title={item.description}
                       prefetch={item.prefetch ?? false}
                     >
                       {Icon && (

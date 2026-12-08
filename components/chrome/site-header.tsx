@@ -16,6 +16,7 @@ import {
 } from './nav-utils';
 import { useDropdown } from '@/hooks/use-dropdown';
 import { useMediaQuery } from '@/hooks/use-media-query';
+import { scrollBehavior } from '@/lib/scroll-behavior';
 
 /**
  * Site Header Component
@@ -119,7 +120,6 @@ function HeaderDropdownItem({
                   )}
                   onClick={dropdown.close}
                   role="menuitem"
-                  aria-label={menuItem.description}
                   prefetch={false}
                 >
                   <div className="font-medium">{menuItem.label}</div>
@@ -160,7 +160,7 @@ export function SiteHeader({
     (e: React.MouseEvent<HTMLAnchorElement>) => {
       if (pathname === '/') {
         e.preventDefault();
-        window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, left: 0, behavior: scrollBehavior() });
       }
     },
     [pathname]
@@ -253,7 +253,7 @@ export function SiteHeader({
                     isActive && 'text-primary font-medium'
                   )}
                   aria-current={getAriaCurrent(item.href, pathname, item.exactMatch)}
-                  aria-label={item.description}
+                  title={item.description}
                   prefetch={item.prefetch}
                 >
                   {item.label}
