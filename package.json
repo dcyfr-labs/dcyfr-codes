@@ -44,7 +44,6 @@
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@vercel/toolbar": "^0.1.22",
     "eslint": "^9",
     "eslint-config-next": "^15",
     "postcss": "^8.5.26",
