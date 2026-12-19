@@ -1,0 +1,62 @@
+version: 2
+
+# Version updates for this site. Adapted from the grouped config the
+# dcyfr-ai-* repos carry. Patch and minor updates are grouped so a week
+# brings a few PRs; a major is never in a group, gets its own PR, and stays
+# manual (the auto-merge workflow merges patch and minor only, and
+# dependabot/fetch-metadata reports the HIGHEST update type in a grouped PR,
+# so a group that let a major in would never auto-merge).
+#
+# cooldown matches the auto-merge workflow's 7-day package-age gate, so a
+# grouped PR is old enough to merge when it opens. Version updates only:
+# security updates are not delayed by Dependabot.
+
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "wednesday" # weekday staggered across the sibling sites
+      time: "04:00"
+      timezone: "UTC"
+    open-pull-requests-limit: 8
+    assignees:
+      - "dcyfr"
+    cooldown:
+      default-days: 7
+    groups:
+      dev-minor-patch:
+        dependency-type: "development"
+        update-types: ["minor", "patch"]
+      prod-patch:
+        dependency-type: "production"
+        update-types: ["patch"]
+      prod-minor:
+        dependency-type: "production"
+        update-types: ["minor"]
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "chore(deps)"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "wednesday"
+      time: "04:00"
+      timezone: "UTC"
+    open-pull-requests-limit: 4
+    assignees:
+      - "dcyfr"
+    # GitHub Actions supports default-days only (no per-semver days).
+    cooldown:
+      default-days: 7
+    groups:
+      actions-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "ci"
