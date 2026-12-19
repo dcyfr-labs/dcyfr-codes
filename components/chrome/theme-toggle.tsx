@@ -3,7 +3,7 @@
 import { Monitor, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
-import { useEffect, useState, useTransition } from "react";
+import { useSyncExternalStore, useTransition } from "react";
 
 export type ThemeName = "light" | "dark" | "system";
 
@@ -12,11 +12,19 @@ export interface ThemeToggleProps {
   onThemeChange?: (theme: ThemeName) => void;
 }
 
+// `false` on the server and while hydrating, `true` from then on.
+const subscribeNever = () => () => {};
+const useMounted = () =>
+  useSyncExternalStore(
+    subscribeNever,
+    () => true,
+    () => false
+  );
+
 export function ThemeToggle({ onThemeChange }: ThemeToggleProps) {
   const { theme, setTheme, resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   const [isPending, startTransition] = useTransition();
-  useEffect(() => setMounted(true), []);
 
   const currentTheme = mounted ? theme : "system";
 

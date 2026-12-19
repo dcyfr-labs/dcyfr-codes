@@ -74,19 +74,19 @@ function HeaderDropdownItem({
   config: HeaderDropdown;
   pathname: string;
 }) {
-  const dropdown = useDropdown();
+  const { ref, isOpen, close, triggerProps, contentProps } = useDropdown();
 
   return (
-    <div ref={dropdown.ref} className="relative">
+    <div ref={ref} className="relative">
       <button
-        {...dropdown.triggerProps}
+        {...triggerProps}
         className={cn(
           'flex items-center justify-center h-full gap-1 px-1.5 sm:px-2 hover:underline underline-offset-4 will-change-auto touch-target',
           'transition-base',
           pathname.startsWith(config.activePrefix) && 'text-primary font-medium'
         )}
         aria-label={config.ariaLabel}
-        aria-expanded={dropdown.isOpen}
+        aria-expanded={isOpen}
         aria-haspopup="menu"
       >
         {item.label}
@@ -94,14 +94,14 @@ function HeaderDropdownItem({
           className={cn(
             'w-[clamp(0.875rem,1vw+0.75rem,1rem)] h-[clamp(0.875rem,1vw+0.75rem,1rem)]',
             'transition-fast',
-            dropdown.isOpen && 'rotate-180'
+            isOpen && 'rotate-180'
           )}
           aria-hidden="true"
         />
       </button>
-      {dropdown.isOpen && (
+      {isOpen && (
         <div
-          {...dropdown.contentProps}
+          {...contentProps}
           className="absolute top-full left-0 mt-2 w-52 rounded-lg border bg-card p-1.5 shadow-xl z-50"
           role="menu"
         >
@@ -118,7 +118,7 @@ function HeaderDropdownItem({
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                     isActive && 'bg-accent/50 font-medium'
                   )}
-                  onClick={dropdown.close}
+                  onClick={close}
                   role="menuitem"
                   prefetch={false}
                 >

@@ -10,6 +10,15 @@ import { ThemeToggle, type ThemeName } from './theme-toggle';
 import { cn } from '@/lib/utils';
 import { isNavItemActive, getAriaCurrent, type ChromeNavSection } from './nav-utils';
 
+// `false` on the server and while hydrating, `true` from then on.
+const subscribeNever = () => () => {};
+const useMounted = () =>
+  React.useSyncExternalStore(
+    subscribeNever,
+    () => true,
+    () => false
+  );
+
 /**
  * Mobile navigation component with hamburger menu
  *
@@ -37,18 +46,16 @@ export interface MobileNavProps {
 
 export function MobileNav({ sections, title = 'Navigation', onThemeChange }: MobileNavProps) {
   const [open, setOpen] = React.useState(false);
-  const [mounted, setMounted] = React.useState(false);
+  // Prevent hydration mismatch by only rendering after mount
+  const mounted = useMounted();
   const pathname = usePathname();
 
-  // Prevent hydration mismatch by only rendering after mount
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
-
   // Close sheet when navigating
-  React.useEffect(() => {
+  const [lastPathname, setLastPathname] = React.useState(pathname);
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname);
     setOpen(false);
-  }, [pathname]);
+  }
 
   // Render button immediately but defer Sheet portal rendering until mounted
   // This avoids Radix ID mismatches while keeping the trigger interactive
