@@ -66,7 +66,7 @@ There is no `.env.example`. These are the names the code reads.
 - `extract-snippets.yml`: the weekly snippet sync described above.
 - `codeql.yml`, `semgrep.yml`: weekly (Monday 09:00 UTC), PRs and pushes to `main`; Semgrep needs `SEMGREP_APP_TOKEN`. The Dependabot auto-merge workflows handle dependency PRs.
 
-The `main protection` ruleset requires the `lint`, `typecheck` and `build` checks.
+The `main protection` ruleset requires the `lint`, `typecheck`, `build`, `Semgrep` and `Analyze (javascript-typescript)` checks.
 
 ## Design system rules
 

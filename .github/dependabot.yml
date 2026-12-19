@@ -2,14 +2,17 @@ version: 2
 
 # Version updates for this site. Adapted from the grouped config the
 # dcyfr-ai-* repos carry. Patch and minor updates are grouped so a week
-# brings a few PRs; a major is never in a group, gets its own PR, and stays
-# manual (the auto-merge workflow merges patch and minor only, and
+# brings a few PRs. Major version updates are held for now (see the ignore
+# block in each entry); while that block is there, no major version-update
+# PRs open. The auto-merge workflow merges patch and minor only, and
 # dependabot/fetch-metadata reports the HIGHEST update type in a grouped PR,
-# so a group that let a major in would never auto-merge).
+# so the groups below never take a major.
 #
 # cooldown matches the auto-merge workflow's 7-day package-age gate, so a
 # grouped PR is old enough to merge when it opens. Version updates only:
-# security updates are not delayed by Dependabot.
+# security updates are not delayed by Dependabot, and the major hold below
+# does not stop them either (an update-types ignore applies to version
+# updates only).
 
 updates:
   - package-ecosystem: "npm"
@@ -34,6 +37,12 @@ updates:
       prod-minor:
         dependency-type: "production"
         update-types: ["minor"]
+    # Major versions are held for now: they will be done as one planned
+    # upgrade across the sibling sites. Remove this block to get major
+    # version-update PRs again.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     labels:
       - "dependencies"
     commit-message:
@@ -56,6 +65,12 @@ updates:
       actions-minor-patch:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+    # Major versions are held for now: they will be done as one planned
+    # upgrade across the sibling sites. Remove this block to get major
+    # version-update PRs again.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     labels:
       - "dependencies"
     commit-message:
