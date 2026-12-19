@@ -1,31 +1,25 @@
-import { FlatCompat } from "@eslint/eslintrc";
-import { fileURLToPath } from "node:url";
-import { dirname } from "node:path";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const compat = new FlatCompat({ baseDirectory: __dirname });
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
 
 const localRules = await import("./eslint-local-rules/index.js");
 
-const eslintConfig = [
-  {
-    ignores: [
-      "node_modules/**",
-      ".next/**",
-      ".vercel/**",
-      "out/**",
-      "build/**",
-      "dist/**",
-      "coverage/**",
-      "test-results/**",
-      "playwright-report/**",
-      "eslint-local-rules/**",
-      "next-env.d.ts",
-    ],
-  },
-  ...compat.extends("next/core-web-vitals", "next/typescript"),
+const eslintConfig = defineConfig([
+  globalIgnores([
+    "node_modules/**",
+    ".next/**",
+    ".vercel/**",
+    "out/**",
+    "build/**",
+    "dist/**",
+    "coverage/**",
+    "test-results/**",
+    "playwright-report/**",
+    "eslint-local-rules/**",
+    "next-env.d.ts",
+  ]),
+  ...nextVitals,
+  ...nextTs,
   {
     files: ["**/*.{js,jsx,mjs,ts,tsx}"],
     plugins: {
@@ -53,6 +47,6 @@ const eslintConfig = [
       "dcyfr-local/no-legacy-dcyfr-palette": "error",
     },
   },
-];
+]);
 
 export default eslintConfig;

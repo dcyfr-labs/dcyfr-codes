@@ -6,11 +6,11 @@ Searchable library of code patterns and recipes for the DCYFR ecosystem. Product
 
 ## Stack
 
-- Next.js `^16.4.3` (App Router) with React `^19.0.0`, TypeScript `^5`
+- Next.js `^16.4.3` (App Router) with React `^19.0.0`, TypeScript `^6`
 - Tailwind CSS `^4.3.3` through `@tailwindcss/postcss`; there is no Tailwind config file
 - shadcn (`new-york` style) with the `@dcyfr-labs` registry (`https://registry.dcyfr.ai/r/{name}.json`, see `components.json`); `cmdk` powers the command palette
 - `@sentry/nextjs` `^10`, `@vercel/analytics`, `@vercel/speed-insights`, `next-themes`
-- Playwright `^1.58.2`; ESLint `^9` flat config (`eslint.config.mjs`)
+- Playwright `^1.58.2`; ESLint `^10` flat config (`eslint.config.mjs`)
 
 ## Directory map
 
@@ -60,7 +60,7 @@ There is no `.env.example`. These are the names the code reads.
 
 ## CI
 
-- `ci.yml`: `typecheck`, `lint` and `build` matrix on Node 20.
+- `ci.yml`: `typecheck`, `lint` and `build` matrix on Node 24.
 - `design-tokens.yml`: palette and primitive-color guards, identity-clobber and theme-wiring checks.
 - `visual-regression.yml`: runs on Vercel preview `deployment_status` or dispatch (`base_url`, `update_baselines`); contrast spec, then snapshots (Node 22).
 - `extract-snippets.yml`: the weekly snippet sync described above.

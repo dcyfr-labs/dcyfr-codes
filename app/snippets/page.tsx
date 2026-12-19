@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useState, useMemo, useEffect } from 'react';
+import { Suspense, useState, useMemo } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import snippetsData from '@/data/snippets.json';
 import type { Snippet, SnippetCategory, SnippetDifficulty, SnippetLanguage } from '@/lib/types';
@@ -42,16 +42,18 @@ function SnippetsPageContent() {
   const [activeDifficulty, setActiveDifficulty] = useState<SnippetDifficulty | null>(null);
   const [activeLanguage, setActiveLanguage] = useState<SnippetLanguage | null>(null);
 
-  // URL ↔ state sync: read ?category= on mount + tab change
-  useEffect(() => {
+  // URL ↔ state sync: read ?category= on first render and whenever the query string changes
+  const queryString = searchParams.toString();
+  const [syncedQueryString, setSyncedQueryString] = useState<string | null>(null);
+  if (queryString !== syncedQueryString) {
+    setSyncedQueryString(queryString);
     const slug = searchParams.get('category');
     if (slug && CATEGORY_SLUGS[slug]) {
       setActiveCategory(CATEGORY_SLUGS[slug]);
     } else if (!slug) {
       setActiveCategory(null);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams]);
+  }
 
   const handleCategoryChange = (value: string) => {
     if (value === 'all') {

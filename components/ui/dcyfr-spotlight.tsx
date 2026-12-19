@@ -11,8 +11,9 @@ import * as React from "react"
 // hydration mismatch (server-only).
 //
 // Math.random() is intentional here. We're in a server component, called
-// per-request, with no hydration concern. The eslint disable below is the
-// same one SharkVault uses for the same reason.
+// per-request, with no hydration concern. It sits in `pickRandom`, outside
+// the component body, so the React Hooks v7 `purity` rule passes without a
+// disable comment.
 //
 // Returns null when items is empty (and renders `empty` if provided),
 // matching the SharkVault `spot ?? null` pattern.
@@ -31,6 +32,10 @@ export interface DcyfrSpotlightProps<T> {
   empty?: React.ReactNode
 }
 
+function pickRandom<T>(items: readonly T[]): T {
+  return items[Math.floor(Math.random() * items.length)]
+}
+
 function DcyfrSpotlight<T>({
   items,
   children,
@@ -41,13 +46,8 @@ function DcyfrSpotlight<T>({
   }
 
   // Server-render time, per-request. Math.random is OK here — no hydration
-  // concern. Mirrors the SharkVault spotlight pick. Newer
-  // eslint-plugin-react-hooks versions ship a `purity` rule that flags
-  // this; this primitive intentionally does not include a disable comment
-  // for it because not every consumer's plugin version recognizes the
-  // rule (an unknown-rule disable is itself a lint error). Consumers on
-  // strict configs should add their own disable or override.
-  const pick = items[Math.floor(Math.random() * items.length)]
+  // concern. Mirrors the SharkVault spotlight pick.
+  const pick = pickRandom(items)
 
   return (
     <div data-slot="spotlight" data-spotlight-empty={false}>

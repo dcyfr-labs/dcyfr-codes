@@ -2,16 +2,16 @@ version: 2
 
 # Version updates for this site. Adapted from the grouped config the
 # dcyfr-ai-* repos carry. Patch and minor updates are grouped so a week
-# brings a few PRs. Major version updates are held for now (see the ignore
-# block in each entry); while that block is there, no major version-update
-# PRs open. The auto-merge workflow merges patch and minor only, and
+# brings a few PRs. The auto-merge workflow merges patch and minor only, and
 # dependabot/fetch-metadata reports the HIGHEST update type in a grouped PR,
-# so the groups below never take a major.
+# so majors never share a group with minor and patch: an npm major opens its
+# own PR, and GitHub Actions majors share one (actions-major). Both wait for a
+# manual merge. A few npm majors are held by name (see the ignore block).
 #
 # cooldown matches the auto-merge workflow's 7-day package-age gate, so a
 # grouped PR is old enough to merge when it opens. Version updates only:
-# security updates are not delayed by Dependabot, and the major hold below
-# does not stop them either (an update-types ignore applies to version
+# security updates are not delayed by Dependabot, and the major holds below
+# do not stop them either (an update-types ignore applies to version
 # updates only).
 
 updates:
@@ -37,11 +37,25 @@ updates:
       prod-minor:
         dependency-type: "production"
         update-types: ["minor"]
-    # Major versions are held for now: they will be done as one planned
-    # upgrade across the sibling sites. Remove this block to get major
-    # version-update PRs again.
+    # Majors held by name; every other major opens its own PR. Holds use
+    # update-types, not a versions list: a versions list would also stop
+    # security updates.
     ignore:
-      - dependency-name: "*"
+      # Planned as one production upgrade. Remove each name in the PR that
+      # lands its major.
+      - dependency-name: "@sentry/nextjs"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@vercel/analytics"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@vercel/speed-insights"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "tailwind-merge"
+        update-types: ["version-update:semver-major"]
+      # TypeScript 7 stays held until the TypeScript ESLint tooling supports it.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      # Follows the Node major the Vercel project runs (24.x).
+      - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
     labels:
       - "dependencies"
@@ -65,12 +79,9 @@ updates:
       actions-minor-patch:
         patterns: ["*"]
         update-types: ["minor", "patch"]
-    # Major versions are held for now: they will be done as one planned
-    # upgrade across the sibling sites. Remove this block to get major
-    # version-update PRs again.
-    ignore:
-      - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
+      actions-major:
+        patterns: ["*"]
+        update-types: ["major"]
     labels:
       - "dependencies"
     commit-message:
