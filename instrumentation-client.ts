@@ -1,4 +1,5 @@
 import * as Sentry from '@sentry/nextjs';
+import { sentryDataCollection } from '@/lib/sentry-data-collection';
 
 export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;
 
@@ -11,5 +12,8 @@ Sentry.init({
   integrations: [
     Sentry.replayIntegration({ maskAllText: true, blockAllMedia: true }),
   ],
+  dataCollection: sentryDataCollection,
+  // The SDK default is on; off keeps plain messages without a stack trace.
+  attachStacktrace: false,
   debug: false,
 });
