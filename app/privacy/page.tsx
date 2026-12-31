@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   openGraph: { url: 'https://dcyfr.codes/privacy' },
 };
 
-const LAST_UPDATED = 'October 15, 2026';
+const LAST_UPDATED = 'December 31, 2026';
 
 export default function PrivacyPage() {
   return (
@@ -63,10 +63,6 @@ export default function PrivacyPage() {
               <span className="font-medium text-foreground">Sentry</span> — Error and performance monitoring, including Session Replay on a sampled basis. See the section above for what replay records.{' '}
               <a href="https://sentry.io/privacy/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground">Privacy policy ↗</a>
             </li>
-            <li>
-              <span className="font-medium text-foreground">GitHub</span> — Creates a Gist when you use “Copy to Gist”. Only the published snippet is sent; a Gist created this way is public on GitHub.{' '}
-              <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground">Privacy policy ↗</a>
-            </li>
           </ul>
         </section>
 
@@ -89,7 +85,7 @@ export default function PrivacyPage() {
             <li><span className="font-medium text-foreground">Limit use of sensitive personal information.</span> We do not collect it.</li>
             <li><span className="font-medium text-foreground">Not be treated differently</span> for using any of these rights.</li>
           </ul>
-          <p>In the last 12 months we collected identifiers (the IP address and browser details our host records), internet activity (pages viewed, performance timings, error reports and masked session recordings) and approximate location (country). We collect it from you and from your browser, for the purposes described on this page, and keep it for the periods given under Processors. If you use “Copy to Gist”, the snippet you publish goes to GitHub and is public there.</p>
+          <p>In the last 12 months we collected identifiers (the IP address and browser details our host records), internet activity (pages viewed, performance timings, error reports and masked session recordings) and approximate location (country). We collect it from you and from your browser, for the purposes described on this page, and keep it for the periods given under Processors.</p>
           <p>You can use an authorised agent. We will ask the agent for proof that you authorised them, and we may ask you to confirm your identity with us directly.</p>
           <h3 className="pt-2 font-semibold text-foreground">Colorado (Colorado Privacy Act)</h3>
           <p>If you live in Colorado, you can:</p>

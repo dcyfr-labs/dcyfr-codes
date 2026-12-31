@@ -42,7 +42,6 @@ npm run dev        # http://localhost:3303
 - `/` — editorial homepage
 - `/snippets`, `/snippets/[slug]` — snippet library and detail pages
 - `/categories`, `/categories/[category]` — category browsing
-- `POST /api/gist`: create a public GitHub gist from a snippet. The body is `{ "slug": "<snippet slug>" }`, resolved against `data/snippets.json` (deprecated snippets are excluded). The route returns 501 when `GITHUB_TOKEN` is unset, 403 unless the request's `Origin` or `Referer` is `dcyfr.codes`, `www.dcyfr.codes` or the request's own origin, and enforces 10 requests per hour per IP with an in-memory counter.
 - `/privacy`: privacy notice
 - `/robots.txt`, `/sitemap.xml`: generated from `app/robots.ts` and `app/sitemap.ts`
 - `/indexnow.txt`: IndexNow key file; the route returns 404 when `INDEXNOW_KEY` is unset
@@ -52,7 +51,6 @@ npm run dev        # http://localhost:3303
 
 | Variable | Purpose |
 |---|---|
-| `GITHUB_TOKEN` | Runtime: `/api/gist` (needs gist scope); the route returns 501 without it |
 | `NEXT_PUBLIC_SENTRY_DSN` | Client-side Sentry reporting |
 | `SENTRY_DSN` | Server and edge Sentry reporting; falls back to `NEXT_PUBLIC_SENTRY_DSN` |
 | `SENTRY_ORG` / `SENTRY_PROJECT` | Build time: Sentry source-map upload; default to `dcyfr-labs` / `dcyfr-codes` |

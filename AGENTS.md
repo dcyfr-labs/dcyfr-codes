@@ -15,8 +15,7 @@ Searchable library of code patterns and recipes for the DCYFR ecosystem. Product
 ## Directory map
 
 - `app/` : routes `/`, `/snippets`, `/snippets/[slug]`, `/categories`, `/categories/[category]`, `/privacy`; `robots.ts`, `sitemap.ts`, `indexnow.txt`, `.well-known/security.txt`, icons, OG image, theme CSS files
-- `app/api/gist` : `POST` route that creates a public GitHub gist (see Gotchas)
-- `components/` : `CopyButton`, `GistButton`, `SnippetCard`, `site-command-palette.tsx`, and `dcyfr-command-palette/`
+- `components/` : `CopyButton`, `SnippetCard`, `site-command-palette.tsx`, and `dcyfr-command-palette/`
 - `components/chrome/` : shared nav, footer, theme provider and toggle (registry-owned)
 - `components/ui/` : `button`, `sheet`, `dcyfr-animated-counter`, `dcyfr-badge`, `dcyfr-button`, `dcyfr-card`, `dcyfr-hero-stack`, `dcyfr-spotlight`, `dcyfr-status-marquee`, `dcyfr-tabs`
 - `data/snippets.json` : synced content, rewritten by the extraction pipeline
@@ -44,7 +43,6 @@ Searchable library of code patterns and recipes for the DCYFR ecosystem. Product
 
 There is no `.env.example`. These are the names the code reads.
 
-- `GITHUB_TOKEN` : used by `/api/gist` (needs gist scope); the route returns 501 when it is unset
 - `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_DSN` (falls back to `NEXT_PUBLIC_SENTRY_DSN`)
 - `SENTRY_ORG`, `SENTRY_PROJECT` (build-time source maps; default to `dcyfr-labs` and `dcyfr-codes`)
 - `INDEXNOW_KEY` : served at `/indexnow.txt`; the route returns 404 when it is unset
@@ -78,6 +76,5 @@ The `main protection` ruleset requires the `lint`, `typecheck`, `build`, `Semgre
 
 - `components/chrome/` is owned by the registry bundle. Update it by re-running the registry add command instead of editing the files.
 - `proxy.ts` redirects `dcyfr.codes` to `www.dcyfr.codes` with a 308 and security headers. It stays inert while the Vercel project-level apex redirect exists. `metadataBase` is the apex URL.
-- `POST /api/gist` takes a body of `{ "slug": "<snippet slug>" }` and resolves it against `data/snippets.json`, skipping deprecated entries. It returns 403 unless the `Origin` or `Referer` is `dcyfr.codes`, `www.dcyfr.codes` or the request's own origin, and 429 after 10 requests per hour per IP (an in-memory counter, so it resets per server instance).
 - A legacy `.eslintrc.json` sits next to the flat config. ESLint 9 reads `eslint.config.mjs`.
 - When snippet formats or the extraction logic change, run `npm run lint:snippets` and keep the scripts, the data shape in `lib/types.ts` and the UI in sync.
