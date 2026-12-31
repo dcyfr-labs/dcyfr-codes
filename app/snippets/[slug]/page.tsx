@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation';
 import snippets from '@/data/snippets.json';
 import type { Snippet } from '@/lib/types';
 import { CopyButton } from '@/components/CopyButton';
-import { GistButton } from '@/components/GistButton';
 import { clsx } from 'clsx';
 
 interface Props {
@@ -123,7 +122,18 @@ export default async function SnippetPage({ params }: Readonly<Props>) {
                   <h2 className="text-sm font-medium text-foreground">Code</h2>
                   <div className="flex items-center gap-2">
                     <CopyButton code={snippet.code} />
-                    <GistButton snippet={snippet} />
+                    {/* A plain link, on purpose. The visitor pastes the copied
+                        code into a gist under their own GitHub account; the site
+                        must never hold a token that publishes for them. */}
+                    <a
+                      href="https://gist.github.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1.5 rounded-lg border border-input/60 px-3 py-1.5 text-xs font-medium text-muted-foreground hover:border-secure/40 hover:text-foreground transition-colors"
+                    >
+                      New Gist <span aria-hidden="true">↗</span>
+                      <span className="sr-only">on GitHub (opens in a new tab)</span>
+                    </a>
                   </div>
                 </div>
                 <div className="code-block">
